@@ -1,0 +1,60 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: eventpix-ai-landing
+  namespace: saas-prod
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: eventpix-ai-landing
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+  template:
+    metadata:
+      labels:
+        app: eventpix-ai-landing
+    spec:
+      containers:
+        - name: eventpix-ai-landing
+          image: ghcr.io/khatthaphone/eventpix-ai-landing:latest
+          ports:
+            - containerPort: 3000
+          livenessProbe:
+            tcpSocket:
+              port: 3000
+            initialDelaySeconds: 30
+            periodSeconds: 10
+            timeoutSeconds: 5
+            successThreshold: 1
+            failureThreshold: 3
+          readinessProbe:
+            tcpSocket:
+              port: 3000
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            timeoutSeconds: 5
+            successThreshold: 1
+            failureThreshold: 3
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "200m"
+            limits:
+              memory: "1024Mi"
+              cpu: "1000m"
+          volumeMounts:
+            - name: localtime
+              mountPath: /etc/localtime
+          envFrom:
+            - configMapRef:
+                name: eventpix-ai-landing
+      imagePullSecrets:
+        - name: ghcr-secret
+      volumes:
+        - name: localtime
+          hostPath:
+            path: /etc/localtime

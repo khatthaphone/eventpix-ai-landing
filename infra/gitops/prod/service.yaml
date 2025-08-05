@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: eventpix-ai-landing-svc
+  namespace: saas-prod
+spec:
+  selector:
+    app: eventpix-ai-landing
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 3000
+  type: ClusterIP

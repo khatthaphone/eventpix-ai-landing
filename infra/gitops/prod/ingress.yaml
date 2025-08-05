@@ -1,0 +1,49 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: eventpix-ai-landing-ingress
+  namespace: saas-prod
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: eventpix.ai
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: eventpix-ai-landing-svc
+                port:
+                  number: 80
+    - host: www.eventpix.ai
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: eventpix-ai-landing-svc
+                port:
+                  number: 80
+
+---
+
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: eventpix-ai-landing-khatthaphone-ingress
+  namespace: saas-prod
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: eventpix.khatthaphone.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: eventpix-ai-landing-svc
+                port:
+                  number: 80
